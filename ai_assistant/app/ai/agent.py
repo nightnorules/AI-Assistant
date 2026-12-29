@@ -20,19 +20,19 @@ BILLING_ID = "demo-billing-1"
 
 @tool
 def get_subscription():
-    """Возвращает тариф, статус подписки и идентификатор платёжного аккаунта"""
+    """Returns the plan, subscription status, and billing account identifier."""
     return read_subscription()
 
 
 @tool
 def get_payment_history(billing_id: str):
-    """Возвращает платежи для billing_account_id из результата get_subscription"""
+    """Returns payments for the billing_account_id returned by get_subscription."""
     return read_payment_history(billing_id)
 
 
 @tool
 def create_support_ticket(description: str, runtime: ToolRuntime):
-    """Создаёт обращение в поддержку с описанием проблемы пользователя"""
+    """Creates a support ticket with a description of the user's problem."""
     thread_id = runtime.config["configurable"]["thread_id"]
 
     with SessionLocal.begin() as db:
@@ -43,7 +43,7 @@ def create_support_ticket(description: str, runtime: ToolRuntime):
 
 @tool
 def search_base(question: str):
-    """Ищет документы векторным поиском по запросу пользователя. Перед ответом пользователю вызывай эту tool"""
+    """Searches documents by vector similarity. Call this tool before answering."""
     with SessionLocal() as db:
         return get_context(db, question)
 

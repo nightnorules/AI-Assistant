@@ -1,37 +1,37 @@
-# Демонстрационная документация SaaS-сервиса
+# SaaS Support Demo
 
-## Управление аккаунтом
+## Account Management
 
-Пользователь может изменить имя и язык интерфейса в разделе «Настройки аккаунта». Изменения применяются после нажатия кнопки «Сохранить». Для смены адреса электронной почты необходимо открыть вкладку «Безопасность» и подтвердить новый адрес по ссылке из письма. Если письмо не пришло, проверьте папку «Спам». При отсутствии доступа к аккаунту обратитесь в поддержку.
+Users can change their display name and interface language in Account Settings. Changes are applied after selecting Save. To change the email address, open the Security tab and confirm the new address using the link in the email. If the email does not arrive, check the spam folder. If account access is lost, contact support.
 
-Двухфакторная аутентификация подключается через приложение-аутентификатор. После подключения сохраните резервные коды в безопасном месте. Каждый резервный код используется только один раз. При потере устройства можно восстановить доступ с помощью одного из сохранённых кодов.
+Two-factor authentication can be enabled with an authenticator application. After setup, save the recovery codes in a secure place. Each recovery code can be used once. If the device is lost, account access can be restored with a saved recovery code.
 
-## Управление проектами
+## Project Management
 
-Владелец проекта может приглашать участников по электронной почте и назначать им роли. Администратор управляет настройками проекта, редактор создаёт и изменяет задачи, а наблюдатель имеет доступ только на чтение. Изменение роли применяется сразу после сохранения. Удаление участника не удаляет созданные им задачи.
+A project owner can invite members by email and assign roles. An administrator manages project settings, an editor creates and modifies tasks, and a viewer has read-only access. Role changes take effect after saving. Removing a member does not delete tasks created by that member.
 
-Архивирование проекта скрывает его из списка активных проектов, но сохраняет задачи и комментарии. Восстановить архивный проект может владелец. Для этого нужно открыть список архивных проектов и выбрать действие «Восстановить».
+Archiving a project hides it from the active project list while preserving tasks and comments. Only the project owner can restore an archived project from the archived projects list.
 
-## Настройка уведомлений
+## Notifications
 
-Уведомления о новых комментариях и изменении статуса задач можно включать отдельно. Для этого откройте настройки проекта и перейдите на вкладку «Уведомления». Пользователь может выбрать доставку по электронной почте или внутри приложения. Настройки применяются только к текущему пользователю.
+Notifications for new comments and task status changes can be enabled separately in Project Settings under Notifications. A user can select email delivery or in-app delivery. Notification preferences apply only to the current user.
 
-Режим тишины позволяет временно отключить уведомления. Укажите время начала и окончания периода тишины в своём часовом поясе. Критические уведомления о безопасности аккаунта продолжают поступать даже при включённом режиме тишины.
+Quiet mode temporarily disables notifications. Specify the start and end time in your local timezone. Critical account-security notifications continue while quiet mode is enabled.
 
-## Доставка webhook-событий
+## Webhook Delivery
 
-Чтобы подключить вебхуки, откройте «Настройки проекта» → «Интеграции» → «Вебхуки». Нажмите «Добавить подписку», укажите HTTPS-адрес обработчика и выберите типы событий. После сохранения отправьте тестовое событие кнопкой «Проверить подключение».
+To configure webhooks, open Project Settings, then Integrations, then Webhooks. Select Add subscription, enter an HTTPS handler URL, and choose event types. After saving, send a test event using Check connection.
 
-При создании или изменении задачи сервис отправляет webhook на URL подписчика. Обработчик должен вернуть HTTP 2xx в течение пяти секунд. Если запрос завершился ошибкой или таймаутом, сервис делает до трёх повторных попыток. Используйте event_id для защиты от повторной обработки одного события.
+When a task is created or changed, the service sends a webhook to the subscriber URL. The handler must return HTTP 2xx within five seconds. If the request fails or times out, the service retries up to three times. Use event_id to prevent duplicate event processing.
 
-## Экспорт данных
+## Data Export
 
-Владелец проекта может скачать все задачи в CSV или JSON. Для этого откройте «Настройки проекта» → «Экспорт» и выберите формат. Когда файл будет готов, ссылка на скачивание появится в уведомлениях. Участник без роли владельца не может запускать экспорт.
+The project owner can download all tasks in CSV or JSON format. Open Project Settings, then Export, and select a format. When the file is ready, a download link appears in notifications. Members without the owner role cannot start an export.
 
-## Работа с API
+## API Usage
 
-API-ключ создаётся в настройках интеграций. Храните ключ на сервере и не передавайте его в клиентский JavaScript. При компрометации ключа отзовите его и создайте новый. API допускает до 60 запросов в минуту на один ключ. При превышении лимита возвращается HTTP 429. Перед повторной попыткой ориентируйтесь на заголовок Retry-After.
+Create an API key in integration settings. Store the key on a server and never expose it in client-side JavaScript. If a key is compromised, revoke it and create a replacement. The API allows up to 60 requests per minute per key. When the limit is exceeded, it returns HTTP 429. Follow the Retry-After header before retrying.
 
-## Обращения в поддержку
+## Support Requests
 
-При создании обращения укажите название проекта, описание проблемы и шаги для её воспроизведения. Не прикладывайте пароли, API-ключи или резервные коды. Историю обращений можно посмотреть в разделе «Поддержка». Ответ оператора появится в карточке обращения.
+When creating a support request, provide the project name, problem description, and steps to reproduce it. Do not attach passwords, API keys, or recovery codes. Request history is available in the Support section. An operator response appears in the request record.

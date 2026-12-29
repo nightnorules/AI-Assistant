@@ -1,3 +1,5 @@
+from collections.abc import Iterator
+
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_google_genai import ChatGoogleGenerativeAI
 from sqlalchemy.orm import Session
@@ -12,14 +14,14 @@ def answer(db: Session, question: str, llm: ChatGoogleGenerativeAI) -> ChatRespo
 
     if not context:
         return ChatResponse(
-            answer="В базе знаний нет информации для ответа.",
+            answer="The knowledge base does not contain information to answer this question.",
             source_ids=[],
             needs_human_support=True,
         )
 
     prompt = ChatPromptTemplate.from_messages([
         ("system", SYSTEM_PROMPT),
-        ("human", "Контекст: {context}. Вопрос: {question}")
+        ("human", "Context: {context}. Question: {question}")
     ])
 
     llm = llm.with_structured_output(ChatResponse)
@@ -28,16 +30,20 @@ def answer(db: Session, question: str, llm: ChatGoogleGenerativeAI) -> ChatRespo
     return chain.invoke({"context": context, "question": question})
 
 
-def answer_stream(db: Session, question: str, llm: ChatGoogleGenerativeAI) -> ChatResponse:
+def answer_stream(
+    db: Session,
+    question: str,
+    llm: ChatGoogleGenerativeAI,
+) -> Iterator[str]:
     context = get_context(db, question)
 
     if not context:
-        yield "В базе знаний нет информации для ответа."
+        yield "The knowledge base does not contain information to answer this question."
         return
 
     prompt = ChatPromptTemplate.from_messages([
         ("system", SYSTEM_PROMPT),
-        ("human", "Контекст: {context}. Вопрос: {question}")
+        ("human", "Context: {context}. Question: {question}")
     ])
 
     chain = prompt | llm

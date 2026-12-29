@@ -1,3 +1,3 @@
-# Доставка webhook-событий
+# Webhook Event Delivery
 
-При создании или изменении задачи сервис отправляет webhook на URL подписчика. Обработчик должен вернуть HTTP 2xx в течение пяти секунд. Если запрос завершился ошибкой или таймаутом, сервис делает до трёх повторных попыток. Используйте event_id для защиты от повторной обработки одного события.
+When a task is created or updated, the service sends a webhook to the subscriber URL. The handler must return an HTTP 2xx response within five seconds. If a request fails or times out, the service retries up to three times. Use event_id to prevent duplicate processing of the same event.

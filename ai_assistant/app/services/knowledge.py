@@ -11,7 +11,6 @@ def search(db: Session, question: str, top_k: int = 3):
 
 def get_context(db: Session, question: str):
     chunks = search(db, question)
-    print(chunks)
     return [
         {"id": id, "content": content}
         for id, content, _ in chunks

@@ -14,6 +14,10 @@ class Settings(BaseSettings):
     embedding_dimensions: int = 768
     database_url: str
     max_distance: float = 0.25
+    max_question_chars: int = 2000
+    rate_limit_requests: int = 60
+    rate_limit_window_seconds: int = 60
+    langfuse_enabled: bool = False
 
     model_config = SettingsConfigDict(
         env_file = BASE_DIR / ".env",

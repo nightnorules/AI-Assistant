@@ -31,7 +31,6 @@ def build_workflow(db: Session, llm: BaseChatModel):
             ("system", CLASSIFY_PROMPT),
             ("human", state["question"])
         ])
-        print("classifier ->", result.category)
         return {"category": result.category}
     
     def search_knowledge(state: WorkflowState):
@@ -51,7 +50,7 @@ def build_workflow(db: Session, llm: BaseChatModel):
         
         result = llm.invoke([
             ("system", ANSWER_AGENT_PROMPT),
-            ("human", f"Контекст: {context}\nВопрос: {state["question"]}")
+            ("human", f"Context: {context}\nQuestion: {state['question']}")
         ])
 
         return {"answer": result.text}

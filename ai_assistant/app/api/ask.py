@@ -29,7 +29,7 @@ def ask(
     response = answer(db, payload.question, llm)
 
     if response.needs_human_support:
-        print("Зовём поддержку!")
+        print("Human support is recommended.")
 
     return response
 
@@ -76,6 +76,5 @@ def ask_agent_graph(
     db: Annotated[Session, Depends(get_db)]
 ):
     workflow = build_workflow(db, llm)
-    print(workflow.get_graph().draw_mermaid())
     result = workflow.invoke({"question": payload.question})
     return WorkflowResponse(answer=result["answer"], category=result["category"])
